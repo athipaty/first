@@ -400,3 +400,34 @@ body.editing [data-edit].edit-dirty:focus { outline-color: var(--accent); }
 .lightbox .lb-nav.next { right: 8px; }
 .lightbox .lb-count { text-align: center; margin-top: 10px; font-size: 14px; color: rgba(255,255,255,.75); }
 .lightbox .lb-count:empty { display: none; }
+
+
+/* ระบบแอร์ทำงานอย่างไร: โปสเตอร์ + สรุปเป็นข้อความ */
+#how { scroll-margin-top: 70px; }
+.how-link { display: inline-block; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; margin: -8px 0 22px; }
+.how-poster {
+  display: block; position: relative; width: 100%; max-width: 960px; margin: 0 auto 28px; padding: 0; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); cursor: zoom-in;
+}
+.how-poster:hover { border-color: var(--accent); }
+.how-poster:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.how-poster img { width: 100%; height: auto; }
+.how-zoom { display: block; padding: 8px; color: var(--accent); font-family: "Kanit", sans-serif; font-size: 15px; }
+.how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.how-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.how-card.how-signs { border-color: rgba(var(--accent-rgb), .45); }
+.how-card h3 { font-size: 21px; margin-bottom: 10px; }
+.how-card ul, .how-card ol { padding-left: 22px; }
+.how-card li { padding: 4px 0; color: var(--muted); }
+.how-card li::marker { color: var(--accent); }
+.how-card .btn { margin-top: 18px; padding: 12px 20px; font-size: 16px; white-space: normal; text-align: center; }
+.poster-box { border: 0; padding: 0; background: transparent; margin: auto; width: min(1536px, 100vw); max-width: 100vw; max-height: 100dvh; overflow: hidden; }
+.poster-box::backdrop { background: rgba(0,0,0,.88); }
+.poster-scroll { overflow: auto; max-height: 100dvh; overscroll-behavior: contain; }
+/* มือถือ: ขยายให้อ่านตัวหนังสือออก แล้วเลื่อนดูได้ */
+.poster-scroll img { width: 100%; min-width: 1100px; max-width: none; height: auto; }
+.poster-box form button { position: absolute; top: 10px; right: 10px; z-index: 1; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(0,0,0,.75); color: #fff; font-size: 24px; cursor: pointer; }
+@media (max-width: 960px) { .how-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .how-card { padding: 22px 20px; }
+}

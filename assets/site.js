@@ -340,3 +340,12 @@ document.addEventListener("click", e => {
   else if (el.matches(".js-line")) track("line");
   else if (el.matches(".map-link")) track("map");
 });
+
+// โปสเตอร์ระบบแอร์: กดเพื่อดูภาพใหญ่ (โหลดภาพใหญ่ตอนเปิดครั้งแรก) กดพื้นที่ว่างหรือปุ่ม × เพื่อปิด
+const posterBox = document.getElementById("posterBox");
+document.getElementById("posterOpen").addEventListener("click", () => {
+  const img = posterBox.querySelector("img");
+  if (!img.src) img.src = img.dataset.src;
+  posterBox.showModal();
+});
+posterBox.addEventListener("click", e => { if (e.target === posterBox) posterBox.close(); });
