@@ -197,6 +197,14 @@ document.getElementById("loginCardForm").addEventListener("submit", async e => {
   }
 });
 
+// คำที่พิมพ์ผิดในข้อความที่บันทึกไว้จากหน้าแอดมิน: แก้ตอนแสดงผล (ไม่เปลี่ยนใจความ) เปิดแก้ไขแล้วบันทึกจุดนั้น จะได้คำที่ถูกเก็บถาวร
+const TYPOS = [
+  ["Manifoldguage", "Manifold Gauge"], ["หนรือ", "หรือ"], ["ประเมิณ", "ประเมิน"], ["เทศการ์ณ", "เทศกาล"], ["ประสบการ์ณ", "ประสบการณ์"],
+  ["CARRRYBOY", "CARRYBOY"], ["ลูกต้า", "ลูกค้า"], ["ฃูกค้า", "ลูกค้า"], ["สะวดก", "สะดวก"], ["ให้บิการ", "ให้บริการ"], ["หรือแถ้า", "หรือถ้า"],
+  ["ไลน๋", "ไลน์"], ["ใชัอะไหล่", "ใช้อะไหล่"], ["ให้\u0E49\u0E49คำแนะนำไ\u0E49ด\u0E49", "ให้คำแนะนำได้"], ["ปี๊มน้ำมัน", "ปั๊มน้ำมัน"],
+];
+const fixTypos = t => TYPOS.reduce((out, [bad, good]) => out.replaceAll(bad, good), String(t || ""));
+
 // ===== ข้อมูลร้านที่แก้ได้จากหน้าแอดมิน (เบอร์ เวลาทำการ ประกาศ) =====
 // ถ้ายังไม่ได้ตั้งค่า หน้าเว็บใช้ข้อความเดิมใน HTML
 const thaiToday = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
@@ -238,7 +246,7 @@ function applyShopInfo(d) {
   const bar = document.getElementById("announce");
   const a = d.announcement;
   if (bar && a && a.enabled) {
-    const text = LANG === "en" ? (a.en || a.th) : a.th;
+    const text = fixTypos(LANG === "en" ? (a.en || a.th) : a.th);
     const key = text + "|" + a.until;
     let closed = null;
     try { closed = localStorage.getItem("direkair_announce_closed"); } catch {}
@@ -284,7 +292,7 @@ function applyTexts(texts) {
   const mine = (texts && texts[LANG]) || {};
   document.querySelectorAll("[data-edit]").forEach(el => {
     const k = el.dataset.edit;
-    setText(el, Object.prototype.hasOwnProperty.call(mine, k) ? mine[k] : ORIG_TEXT.get(k));
+    setText(el, Object.prototype.hasOwnProperty.call(mine, k) ? fixTypos(mine[k]) : ORIG_TEXT.get(k));
   });
 }
 function rememberTexts(texts) {
