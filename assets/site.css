@@ -406,7 +406,7 @@ body.editing [data-edit].edit-dirty:focus { outline-color: var(--accent); }
 #how { scroll-margin-top: 70px; }
 .how-link { display: inline-block; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; margin: -8px 0 22px; }
 .how-poster {
-  display: block; position: relative; width: 100%; max-width: 960px; margin: 0 auto 28px; padding: 0; overflow: hidden;
+  display: block; position: relative; width: 100%; margin: 0 0 18px; padding: 0; overflow: hidden;
   border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); cursor: zoom-in;
 }
 .how-poster:hover { border-color: var(--accent); }

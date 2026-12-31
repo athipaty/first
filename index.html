@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=10">
+  <link rel="stylesheet" href="/assets/site.css?v=11">
   <script src="/config.js"></script>
   <script src="/assets/themes.js?v=2"></script>
 </head>
@@ -139,7 +139,10 @@
       <div class="featured">
         <article class="feature" id="aircon">
           <div class="tag" data-edit="svc-4">บริการหลัก</div>
-          <div class="big-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4.9 7l14.2 10M19.1 7L4.9 17"/><path d="M9.5 4L12 6l2.5-2M9.5 20l2.5-2 2.5 2"/></svg></div>
+          <button type="button" class="how-poster" id="posterOpen" aria-haspopup="dialog">
+            <img src="/images/aircon-system-v2.webp" srcset="/images/aircon-system-v2-800.webp 800w, /images/aircon-system-v2.webp 1536w" sizes="(max-width: 960px) 100vw, 500px" width="1536" height="1024" loading="lazy" alt="แผนภาพระบบแอร์รถยนต์ R134a ของดิเรกแอร์: คอมเพรสเซอร์ คอนเดนเซอร์ รีซีฟเวอร์/ดรายเออร์ เอ็กซ์แพนชั่นวาล์ว และเอวาพอเรเตอร์">
+            <span class="how-zoom">แตะเพื่อดูภาพใหญ่</span>
+          </button>
           <h3 data-edit="svc-5">แอร์รถยนต์</h3>
           <p data-edit="svc-6">แอร์ไม่เย็น มีกลิ่น หรือลมไม่แรง ให้ช่างของร้านตรวจเช็กและแก้ไขให้</p>
           <ul>
@@ -207,12 +210,8 @@
       <div class="section-head">
         <div class="eyebrow" data-edit="how-1">รู้จักแอร์รถของคุณ</div>
         <h2 data-edit="how-2">ระบบแอร์รถยนต์ทำงานอย่างไร</h2>
-        <p data-edit="how-3">ดูส่วนประกอบหลักของระบบแอร์ และอาการที่ควรเข้ามาให้ช่างตรวจ</p>
+        <p data-edit="how-3">อาการที่ควรเข้ามาให้ช่างตรวจ การดูแลรักษา และหลักการทำงานของแอร์</p>
       </div>
-      <button type="button" class="how-poster" id="posterOpen" aria-haspopup="dialog">
-        <img src="/images/aircon-system-v2.webp" srcset="/images/aircon-system-v2-800.webp 800w, /images/aircon-system-v2.webp 1536w" sizes="(max-width: 960px) 100vw, 960px" width="1536" height="1024" loading="lazy" alt="แผนภาพระบบแอร์รถยนต์ R134a ของดิเรกแอร์: คอมเพรสเซอร์ คอนเดนเซอร์ รีซีฟเวอร์/ดรายเออร์ เอ็กซ์แพนชั่นวาล์ว และเอวาพอเรเตอร์">
-        <span class="how-zoom">แตะเพื่อดูภาพใหญ่</span>
-      </button>
       <div class="how-grid">
         <div class="how-card how-signs">
           <h3 data-edit="how-4">อาการที่ควรเข้ามาเช็ก</h3>
