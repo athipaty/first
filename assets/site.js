@@ -235,14 +235,9 @@ function applyShopInfo(d) {
   // รูปหลักด้านบนของหน้า (เลือกจากรูปผลงานในหน้าแอดมิน) แทนภาพวาดรถ
   const hero = document.querySelector(".hero-visual");
   if (hero && d.heroPhoto && d.heroPhoto.url) {
-    let img = hero.querySelector("img.hero-photo");
-    if (!img) {
-      img = document.createElement("img");
-      img.className = "hero-photo"; img.alt = T.heroAlt; img.decoding = "async";
-      hero.prepend(img);
-    }
-    img.src = d.heroPhoto.url;
-    hero.classList.add("has-photo");
+    const img = hero.querySelector("img.hero-photo");
+    img.removeAttribute("srcset"); // ไม่งั้นเบราว์เซอร์จะใช้รูปหน้าร้านจาก srcset แทน src
+    img.src = d.heroPhoto.url; img.alt = T.heroAlt;
   }
   const bar = document.getElementById("announce");
   const a = d.announcement;

@@ -1200,13 +1200,13 @@
         const heroBtn = card.querySelector('[data-act="hero"]');
         const isHero = p.id === heroId;
         heroBtn.textContent = isHero ? "★ รูปหน้าแรก · เลิกใช้" : "☆ ใช้เป็นรูปหน้าแรก";
-        heroBtn.title = isHero ? "กดเพื่อกลับไปใช้ภาพวาดรถ" : "ใช้รูปนี้เป็นรูปหลักด้านบนของหน้าเว็บ";
+        heroBtn.title = isHero ? "กดเพื่อกลับไปใช้รูปหน้าร้าน" : "ใช้รูปนี้เป็นรูปหลักด้านบนของหน้าเว็บ";
         heroBtn.setAttribute("aria-pressed", String(isHero));
         heroBtn.addEventListener("click", async () => {
           try {
             const d = await api("/settings", jsonBody("PUT", { heroPhotoId: isHero ? "" : p.id }));
             heroId = d.heroPhoto ? d.heroPhoto.id : "";
-            toast(isHero ? "เลิกใช้รูปหน้าแรกแล้ว (กลับไปใช้ภาพวาดรถ)" : "ตั้งเป็นรูปหน้าแรกแล้ว ✅");
+            toast(isHero ? "เลิกใช้รูปหน้าแรกแล้ว (กลับไปใช้รูปหน้าร้าน)" : "ตั้งเป็นรูปหน้าแรกแล้ว ✅");
             render();
           } catch (err) { toast(err.message); }
         });

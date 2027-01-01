@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=11">
+  <link rel="stylesheet" href="/assets/site.css?v=12">
   <script src="/config.js"></script>
   <script src="/assets/themes.js?v=2"></script>
 </head>
@@ -112,17 +112,8 @@
       </div>
 
       <div class="hero-visual">
-        <!-- แทนที่ SVG นี้ด้วยรูปจริงได้: <img src="images/hero.jpg" alt="รถลูกค้าหลังติดฟิล์ม"> -->
-        <svg class="car-svg" viewBox="0 0 400 180" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M30 120c0-14 8-22 24-25l52-10 42-32c10-7 20-10 34-10h86c14 0 24 4 33 13l36 33 30 6c14 3 23 12 23 26v14c0 6-4 10-10 10h-20"/>
-          <path d="M100 145H60c-18 0-30-6-30-20"/>
-          <path d="M150 145h130"/>
-          <circle cx="125" cy="145" r="24"/><circle cx="125" cy="145" r="9"/>
-          <circle cx="305" cy="145" r="24"/><circle cx="305" cy="145" r="9"/>
-          <path d="M152 88l30-26c6-5 12-7 20-7h34v33z" opacity=".55"/>
-          <path d="M248 55h32c8 0 14 3 20 8l26 25h-78z" opacity=".55"/>
-          <path d="M60 105h18M352 108h16" opacity=".7"/>
-        </svg>
+        <!-- รูปหน้าร้าน · ถ้าแอดมินเลือกรูปผลงานเป็นรูปหน้าแรก site.js จะแสดงรูปนั้นแทน -->
+        <img class="hero-photo" src="/images/shop-front.webp" srcset="/images/shop-front-800.webp 800w, /images/shop-front.webp 1448w" sizes="(max-width: 960px) 100vw, 60vw" width="1448" height="1086" fetchpriority="high" alt="หน้าร้านดิเรกแอร์ ถนนสุขุมวิท บางปลาสร้อย ชลบุรี มีรถลูกค้าจอดรับบริการ">
         <div class="float-card one" data-edit="hero-10"><strong>ถ.สุขุมวิท บางปลาสร้อย</strong>เมืองชลบุรี</div>
       </div>
     </div>
@@ -432,6 +423,6 @@
     <a href="#" class="btn btn-line js-line" data-edit="bar-2">แอดไลน์</a>
   </div>
 
-  <script src="/assets/site.js?v=10"></script>
+  <script src="/assets/site.js?v=11"></script>
 </body>
 </html>
